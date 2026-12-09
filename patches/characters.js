@@ -2,163 +2,204 @@ Bridge.register('characters_viraj_kira', (F, B) => {
   const CHARS = {
     viraj: {
       name: 'VIRAJ',
-      title: 'The Solar Vanguard',
-      stats: { speed: 4.6, dmgMult: 1.2, rangeMult: 1.0, defMult: 0.9 },
-      build(g) {
-        const add = (geo, c, x, y, z, rx = 0, ry = 0, rz = 0, p = g) => {
-          const m = new THREE.Mesh(geo, new THREE.MeshToonMaterial({ color: c }));
-          m.position.set(x, y, z);
-          m.rotation.set(rx, ry, rz);
-          const o = new THREE.Mesh(geo, new THREE.MeshBasicMaterial({ color: 0x110500, side: THREE.BackSide }));
-          o.scale.setScalar(1.08);
-          m.add(o);
-          p.add(m);
-          return m;
-        };
-        const pv = (x, y) => { const p = new THREE.Group(); p.position.set(x, y, 0); g.add(p); return p; };
-
-        // Muscular Torso & Glowing Sun Tattoos
-        const body = add(new THREE.BoxGeometry(0.82, 0.95, 0.45), 0xc67848, 0, 1.22, 0);
-        add(new THREE.TorusGeometry(0.14, 0.025, 8, 16), 0xffaa00, 0.18, 0.22, 0.23, 0, 0, 0, body); // Chest Sun Crest
-
-        // Golden Sun Belt & Red Dhoti Waist
-        add(new THREE.BoxGeometry(0.86, 0.24, 0.48), 0x8f1d1d, 0, 0.78, 0);
-        add(new THREE.CylinderGeometry(0.15, 0.15, 0.06, 16), 0xffd700, 0, 0.78, 0.25, Math.PI / 2); // Sun Buckle
-        add(new THREE.BoxGeometry(0.32, 0.55, 0.06), 0xb82525, 0, 0.48, 0.24); // Front Dhoti Cloth
-
-        // Head, Beard & Top-Knot Bun
-        add(new THREE.SphereGeometry(0.3, 16, 12), 0xc67848, 0, 1.98, 0);
-        add(new THREE.BoxGeometry(0.34, 0.22, 0.34), 0x1c1410, 0, 1.86, 0.06); // Beard
-        add(new THREE.SphereGeometry(0.16, 12, 10), 0x1c1410, 0, 2.34, -0.08); // Hair Bun
-
-        // Arms & Golden Sun Gauntlets
-        const aL = pv(-0.56, 1.58), aR = pv(0.56, 1.58);
-        add(new THREE.BoxGeometry(0.24, 0.4, 0.24), 0xc67848, 0, -0.2, 0, 0, 0, 0, aL);
-        add(new THREE.BoxGeometry(0.24, 0.4, 0.24), 0xc67848, 0, -0.2, 0, 0, 0, 0, aR);
-        add(new THREE.BoxGeometry(0.27, 0.36, 0.27), 0xe5a93b, 0, -0.52, 0, 0, 0, 0, aL); // Left Gauntlet
-        add(new THREE.BoxGeometry(0.27, 0.36, 0.27), 0xe5a93b, 0, -0.52, 0, 0, 0, 0, aR); // Right Gauntlet
-
-        // Legs (Red Pants + Golden Shin Guards)
-        const lL = pv(-0.23, 0.72), lR = pv(0.23, 0.72);
-        add(new THREE.BoxGeometry(0.3, 0.42, 0.3), 0x9e1b1b, 0, -0.2, 0, 0, 0, 0, lL);
-        add(new THREE.BoxGeometry(0.3, 0.42, 0.3), 0x9e1b1b, 0, -0.2, 0, 0, 0, 0, lR);
-        add(new THREE.BoxGeometry(0.26, 0.36, 0.28), 0xd49b35, 0, -0.54, 0.02, 0, 0, 0, lL); // Shin Armor
-        add(new THREE.BoxGeometry(0.26, 0.36, 0.28), 0xd49b35, 0, -0.54, 0.02, 0, 0, 0, lR);
-
-        return { body, aL, aR, lL, lR };
-      }
+      speed: 4.7,
+      dmgMult: 1.25,
+      bodyCol: 0xd9381e,     // Crimson / Red-Gold Solar theme
+      accentCol: 0xffb703,   // Golden Solar highlights
+      hairCol: 0x2b1700,     // Dark brown bun & beard
+      skinCol: 0xc87d55,     // Warm bronze skin
+      hasBlades: false,
+      isViraj: true
     },
-
     kira: {
       name: 'KIRA',
-      title: 'The Cyber Wraith',
-      stats: { speed: 6.2, dmgMult: 0.95, rangeMult: 1.35, defMult: 1.05 },
-      build(g) {
-        const add = (geo, c, x, y, z, rx = 0, ry = 0, rz = 0, p = g, glow = false) => {
-          const mat = glow ? new THREE.MeshBasicMaterial({ color: c }) : new THREE.MeshToonMaterial({ color: c });
-          const m = new THREE.Mesh(geo, mat);
-          m.position.set(x, y, z);
-          m.rotation.set(rx, ry, rz);
-          if (!glow) {
-            const o = new THREE.Mesh(geo, new THREE.MeshBasicMaterial({ color: 0x050814, side: THREE.BackSide }));
-            o.scale.setScalar(1.08);
-            m.add(o);
-          }
-          p.add(m);
-          return m;
-        };
-        const pv = (x, y) => { const p = new THREE.Group(); p.position.set(x, y, 0); g.add(p); return p; };
-
-        // Sleek Cyber-Armor Torso & Neon Core
-        const body = add(new THREE.BoxGeometry(0.64, 0.88, 0.38), 0x1a1e2e, 0, 1.2, 0);
-        add(new THREE.BoxGeometry(0.28, 0.1, 0.4), 0x00f0ff, 0, 0.18, 0, 0, 0, 0, body, true); // Neon Chest Line
-        add(new THREE.BoxGeometry(0.7, 0.2, 0.44), 0x2a2f45, 0, 1.62, 0); // Ninja Scarf Collar
-
-        // Head, Cyber Visor, Mask & White Braids
-        add(new THREE.SphereGeometry(0.28, 16, 12), 0xd8c3b8, 0, 1.96, 0);
-        add(new THREE.BoxGeometry(0.32, 0.12, 0.22), 0x00f0ff, 0, 1.98, 0.16, 0, 0, 0, g, true); // Glowing Visor
-        add(new THREE.BoxGeometry(0.3, 0.16, 0.24), 0x151824, 0, 1.84, 0.12); // Cyber Mask
-        add(new THREE.ConeGeometry(0.33, 0.45, 8), 0xe2e8f0, 0, 2.15, -0.05, -0.3); // Silver Hair
-        add(new THREE.CylinderGeometry(0.05, 0.03, 0.55, 6), 0xe2e8f0, -0.18, 1.9, -0.25, 0.4, 0, 0.2); // Braid 1
-        add(new THREE.CylinderGeometry(0.05, 0.03, 0.55, 6), 0xe2e8f0, 0.18, 1.9, -0.25, 0.4, 0, -0.2); // Braid 2
-
-        // Arms & Dual Void-Blades
-        const aL = pv(-0.46, 1.54), aR = pv(0.46, 1.54);
-        add(new THREE.BoxGeometry(0.19, 0.68, 0.19), 0x1f2438, 0, -0.32, 0, 0, 0, 0, aL);
-        add(new THREE.BoxGeometry(0.19, 0.68, 0.19), 0x1f2438, 0, -0.32, 0, 0, 0, 0, aR);
-
-        // Glowing Void Katanas attached to both hands
-        add(new THREE.BoxGeometry(0.04, 0.08, 0.95), 0x00f0ff, 0, -0.62, 0.35, 0, 0, 0, aL, true);
-        add(new THREE.BoxGeometry(0.05, 0.09, 0.9), 0xa855f7, 0, -0.62, 0.32, 0, 0, 0, aL, true);
-        add(new THREE.BoxGeometry(0.04, 0.08, 0.95), 0x00f0ff, 0, -0.62, 0.35, 0, 0, 0, aR, true);
-        add(new THREE.BoxGeometry(0.05, 0.09, 0.9), 0xa855f7, 0, -0.62, 0.32, 0, 0, 0, aR, true);
-
-        // Cyber Legs with Neon Strips
-        const lL = pv(-0.18, 0.74), lR = pv(0.18, 0.74);
-        add(new THREE.BoxGeometry(0.22, 0.74, 0.24), 0x161926, 0, -0.36, 0, 0, 0, 0, lL);
-        add(new THREE.BoxGeometry(0.22, 0.74, 0.24), 0x161926, 0, -0.36, 0, 0, 0, 0, lR);
-        add(new THREE.BoxGeometry(0.04, 0.5, 0.26), 0x00f0ff, 0, -0.36, 0, 0, 0, 0, lL, true);
-        add(new THREE.BoxGeometry(0.04, 0.5, 0.26), 0xa855f7, 0, -0.36, 0, 0, 0, 0, lR, true);
-
-        return { body, aL, aR, lL, lR };
-      }
+      speed: 6.3,
+      dmgMult: 0.95,
+      bodyCol: 0x161b2e,     // Dark Cyber Wraith armor
+      accentCol: 0x00f5d4,   // Neon Cyan / Void glow
+      hairCol: 0xf1f5f9,     // Silver-white hair & braids
+      skinCol: 0xd8c3b8,
+      hasBlades: true,
+      isViraj: false
     }
   };
 
   let pChoice = 'viraj';
   let eChoice = 'kira';
 
-  // Character Model Rebuild Helper
-  function applySkin(fighter, charKey) {
-    if (!fighter || !fighter.g) return;
-    while (fighter.g.children.length > 0) fighter.g.remove(fighter.g.children[0]);
-    const parts = CHARS[charKey].build(fighter.g);
-    Object.assign(fighter, parts);
-    fighter.charId = charKey;
-  }
+  // Custom 3D Fighter Builder (replaces old basic box fighter)
+  function buildFighterMesh(scene, cfg) {
+    const g = new THREE.Group();
+    g.rotation.order = 'YXZ';
 
-  // 1. Add Character Select UI to Main Menu
-  B.on('boot', () => {
-    const menu = document.getElementById('menu');
-    const nmInput = document.getElementById('nm');
-    const selBox = document.createElement('div');
-    selBox.className = 'row';
-    selBox.style.margin = '4px 0';
-    selBox.innerHTML = `
-      <button id="btn_viraj" style="min-width:105px;padding:8px;background:#d97706">🔥 VIRAJ</button>
-      <button id="btn_kira" style="min-width:105px;padding:8px;background:#2563eb">⚡ KIRA</button>
-    `;
-    menu.insertBefore(selBox, nmInput.nextSibling);
-
-    const updateUI = () => {
-      document.getElementById('btn_viraj').style.outline = pChoice === 'viraj' ? '3px solid #ffd23f' : 'none';
-      document.getElementById('btn_kira').style.outline = pChoice === 'kira' ? '3px solid #00f0ff' : 'none';
-      nmInput.value = CHARS[pChoice].name;
+    const toon = (geo, col, x, y, z, p = g, rx = 0, ry = 0, rz = 0) => {
+      const m = new THREE.Mesh(geo, new THREE.MeshToonMaterial({ color: col }));
+      m.position.set(x, y, z);
+      m.rotation.set(rx, ry, rz);
+      const out = new THREE.Mesh(geo, new THREE.MeshBasicMaterial({ color: 0x090514, side: THREE.BackSide }));
+      out.scale.setScalar(1.09);
+      m.add(out);
+      p.add(m);
+      return m;
     };
 
-    document.getElementById('btn_viraj').onclick = () => { pChoice = 'viraj'; eChoice = 'kira'; updateUI(); F.toast('Selected: VIRAJ (Solar Vanguard)'); };
-    document.getElementById('btn_kira').onclick = () => { pChoice = 'kira'; eChoice = 'viraj'; updateUI(); F.toast('Selected: KIRA (Cyber Wraith)'); };
-    updateUI();
-  });
+    const neon = (geo, col, x, y, z, p = g, rx = 0, ry = 0, rz = 0) => {
+      const m = new THREE.Mesh(geo, new THREE.MeshBasicMaterial({ color: col }));
+      m.position.set(x, y, z);
+      m.rotation.set(rx, ry, rz);
+      p.add(m);
+      return m;
+    };
 
-  // 2. Apply Selected Characters on Fight Start
-  B.on('start', () => {
-    applySkin(F.P, pChoice);
-    applySkin(F.E, eChoice);
-    F.cfg.speed = CHARS[pChoice].stats.speed;
-  });
+    const pivot = (x, y) => {
+      const p = new THREE.Group();
+      p.position.set(x, y, 0);
+      g.add(p);
+      return p;
+    };
 
-  // 3. Apply Character-Specific Damage & Special Effects
-  B.on('damage', (dm, att, attacker, defender) => {
-    const cId = attacker.charId;
-    if (!cId || !CHARS[cId]) return dm;
-    let mod = dm * CHARS[cId].stats.dmgMult;
-    if (att === 'special') {
-      // Viraj = Solar Slam (High Knockback), Kira = Void Dash (Extra Burst Damage)
-      if (cId === 'viraj') defender.x += attacker.face * 1.1;
-      if (cId === 'kira') { attacker.x += attacker.face * 0.9; mod *= 1.15; }
+    // Torso
+    const w = cfg.isViraj ? 0.82 : 0.66;
+    const body = toon(new THREE.BoxGeometry(w, 0.92, 0.42), cfg.bodyCol, 0, 1.22, 0);
+
+    // Chest / Waist Emblem
+    if (cfg.isViraj) {
+      neon(new THREE.RingGeometry(0.08, 0.16, 16), cfg.accentCol, 0.16, 1.32, 0.22);
+      toon(new THREE.BoxGeometry(w + 0.04, 0.2, 0.46), cfg.accentCol, 0, 0.78, 0); // Solar belt
+    } else {
+      neon(new THREE.BoxGeometry(0.32, 0.08, 0.44), cfg.accentCol, 0, 1.35, 0); // Cyber chest stripe
+      toon(new THREE.BoxGeometry(w + 0.06, 0.18, 0.46), 0x2a314d, 0, 1.62, 0); // Scarf collar
     }
-    return mod;
+
+    // Head
+    toon(new THREE.SphereGeometry(0.3, 16, 12), cfg.skinCol, 0, 1.96, 0);
+
+    if (cfg.isViraj) {
+      // Beard + Top Bun
+      toon(new THREE.BoxGeometry(0.32, 0.18, 0.32), cfg.hairCol, 0, 1.84, 0.06);
+      toon(new THREE.SphereGeometry(0.16, 12, 10), cfg.hairCol, 0, 2.34, -0.06);
+    } else {
+      // Cyber Visor + White Braids
+      neon(new THREE.BoxGeometry(0.34, 0.11, 0.22), cfg.accentCol, 0, 1.98, 0.16);
+      toon(new THREE.ConeGeometry(0.34, 0.42, 8), cfg.hairCol, 0, 2.15, -0.04, g, -0.25);
+      toon(new THREE.CylinderGeometry(0.045, 0.03, 0.52, 6), cfg.hairCol, -0.18, 1.88, -0.24, g, 0.35, 0, 0.2);
+      toon(new THREE.CylinderGeometry(0.045, 0.03, 0.52, 6), cfg.hairCol, 0.18, 1.88, -0.24, g, 0.35, 0, -0.2);
+    }
+
+    // Arms
+    const aL = pivot(-0.52, 1.56);
+    const aR = pivot(0.52, 1.56);
+    toon(new THREE.BoxGeometry(0.22, 0.68, 0.22), cfg.isViraj ? cfg.skinCol : cfg.bodyCol, 0, -0.34, 0, aL);
+    toon(new THREE.BoxGeometry(0.22, 0.68, 0.22), cfg.isViraj ? cfg.skinCol : cfg.bodyCol, 0, -0.34, 0, aR);
+
+    if (cfg.isViraj) {
+      // Golden Gauntlets
+      toon(new THREE.BoxGeometry(0.26, 0.32, 0.26), cfg.accentCol, 0, -0.52, 0, aL);
+      toon(new THREE.BoxGeometry(0.26, 0.32, 0.26), cfg.accentCol, 0, -0.52, 0, aR);
+    }
+
+    if (cfg.hasBlades) {
+      // Kira's Dual Neon Void-Blades
+      neon(new THREE.BoxGeometry(0.035, 0.07, 0.95), 0x00f5d4, 0, -0.62, 0.36, aL);
+      neon(new THREE.BoxGeometry(0.035, 0.07, 0.95), 0xa855f7, 0, -0.62, 0.36, aR);
+    }
+
+    // Legs
+    const lL = pivot(-0.21, 0.75);
+    const lR = pivot(0.21, 0.75);
+    toon(new THREE.BoxGeometry(0.26, 0.75, 0.26), cfg.isViraj ? 0x7c1d1d : 0x1e243b, 0, -0.375, 0, lL);
+    toon(new THREE.BoxGeometry(0.26, 0.75, 0.26), cfg.isViraj ? 0x7c1d1d : 0x1e243b, 0, -0.375, 0, lR);
+
+    if (cfg.isViraj) {
+      // Golden Shin Armor
+      toon(new THREE.BoxGeometry(0.28, 0.32, 0.29), cfg.accentCol, 0, -0.55, 0, lL);
+      toon(new THREE.BoxGeometry(0.28, 0.32, 0.29), cfg.accentCol, 0, -0.55, 0, lR);
+    } else {
+      // Neon Leg Accents
+      neon(new THREE.BoxGeometry(0.035, 0.45, 0.28), cfg.accentCol, 0, -0.4, 0, lL);
+      neon(new THREE.BoxGeometry(0.035, 0.45, 0.28), 0xa855f7, 0, -0.4, 0, lR);
+    }
+
+    scene.add(g);
+    return {
+      g, aL, aR, lL, lR, body,
+      x: 0, y: 0, vy: 0, hp: 100, en: 0,
+      state: 'idle', t: 0, max: 1, done: true, face: 1, mv: 0, block: false,
+      charKey: cfg.name.toLowerCase()
+    };
+  }
+
+  // UI Selector Buttons in Menu
+  B.on('boot', () => {
+    const menu = document.getElementById('menu');
+    const nm = document.getElementById('nm');
+    const row = document.createElement('div');
+    row.className = 'row';
+    row.style.margin = '4px 0';
+    row.innerHTML = `
+      <button id="pick_viraj" style="min-width:105px;padding:8px;background:#d97706">🔥 VIRAJ</button>
+      <button id="pick_kira" style="min-width:105px;padding:8px;background:#0284c7">⚡ KIRA</button>
+    `;
+    menu.insertBefore(row, nm.nextSibling);
+
+    const refresh = () => {
+      document.getElementById('pick_viraj').style.outline = pChoice === 'viraj' ? '3px solid #ffd23f' : 'none';
+      document.getElementById('pick_kira').style.outline = pChoice === 'kira' ? '3px solid #00f5d4' : 'none';
+      nm.value = CHARS[pChoice].name;
+    };
+
+    document.getElementById('pick_viraj').onclick = () => {
+      pChoice = 'viraj';
+      eChoice = 'kira';
+      refresh();
+      F.toast('VIRAJ Selected');
+    };
+
+    document.getElementById('pick_kira').onclick = () => {
+      pChoice = 'kira';
+      eChoice = 'viraj';
+      refresh();
+      F.toast('KIRA Selected');
+    };
+
+    refresh();
+  });
+
+  // Override F.start so Player & Enemy get rebuilt with chosen character skins
+  B.override(F, 'start', function (orig, ...args) {
+    const res = orig.apply(this, args);
+
+    if (F.P && F.P.g && F.P.g.parent) {
+      const sc = F.P.g.parent;
+      sc.remove(F.P.g);
+      sc.remove(F.E.g);
+
+      const newP = buildFighterMesh(sc, CHARS[pChoice]);
+      const newE = buildFighterMesh(sc, CHARS[eChoice]);
+
+      Object.assign(newP, { x: -1.6, y: 0, vy: 0, hp: 100, en: 0, state: 'idle', t: 0, done: true, face: 1, block: false });
+      Object.assign(newE, { x: 1.6, y: 0, vy: 0, hp: 100, en: 0, state: 'idle', t: 0, done: true, face: -1, block: false });
+
+      // Mutate F.P and F.E references in-place so game.js loop reads updated objects
+      for (const k in F.P) delete F.P[k];
+      Object.assign(F.P, newP);
+
+      for (const k in F.E) delete F.E[k];
+      Object.assign(F.E, newE);
+
+      F.cfg.speed = CHARS[pChoice].speed;
+    }
+
+    return res;
+  });
+
+  // Character-specific damage & special move behavior
+  B.on('damage', (dm, att, attacker) => {
+    const cfg = CHARS[attacker && attacker.charKey];
+    if (!cfg) return dm;
+    let out = dm * cfg.dmgMult;
+    if (att === 'special' && cfg.isViraj) out *= 1.2;
+    return out;
   });
 });
-           
+                                    
