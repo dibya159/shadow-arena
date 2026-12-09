@@ -1,9 +1,3 @@
 {
-  "patches": [
-    {
-      "file": "characters.js",
-      "enabled": true,
-      "v": 2
-    }
-  ]
+  "patches": []
 }
